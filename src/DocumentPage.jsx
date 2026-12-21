@@ -4,6 +4,7 @@ import StarterKit from '@tiptap/starter-kit';
 import { api } from './api.js';
 import { useAutosave } from './useAutosave.js';
 import ShareDialog from './ShareDialog.jsx';
+import { Icon } from './ui.jsx';
 
 const STATUS = { saved: 'All changes saved', saving: 'Saving…', unsaved: 'Unsaved changes', error: 'Save failed, retrying', blocked: 'Not saved' };
 
@@ -58,6 +59,7 @@ function Editor({ doc, users, user }) {
   return (
     <main className="page">
       <div className="docbar">
+        <a className="back" href="#/" aria-label="Back to documents"><Icon name="back" /></a>
         <input
           className="title"
           aria-label="Document title"
@@ -69,11 +71,11 @@ function Editor({ doc, users, user }) {
           onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()}
         />
         <span className={`badge ${doc.role}`}>{doc.role === 'owner' ? 'Owner' : `Shared by ${doc.ownerName} · ${doc.role}`}</span>
-        {!readOnly && <span className="muted" aria-live="polite">{STATUS[status]}</span>}
+        {!readOnly && <span className={`status ${status}`} aria-live="polite">{STATUS[status]}</span>}
         {doc.role === 'owner' && (
           <>
-            <button className="primary" onClick={() => setSharing(true)}>Share</button>
-            <button className="danger" onClick={remove}>Delete</button>
+            <button className="primary" onClick={() => setSharing(true)}><Icon name="share" />Share</button>
+            <button className="danger" onClick={remove}><Icon name="trash" />Delete</button>
           </>
         )}
       </div>
@@ -96,8 +98,8 @@ const BUTTONS = [
   ['H1', 'Heading 1', 'h1', (c) => c.toggleHeading({ level: 1 })],
   ['H2', 'Heading 2', 'h2', (c) => c.toggleHeading({ level: 2 })],
   ['H3', 'Heading 3', 'h3', (c) => c.toggleHeading({ level: 3 })],
-  ['• List', 'Bulleted list', 'bulletList', (c) => c.toggleBulletList()],
-  ['1. List', 'Numbered list', 'orderedList', (c) => c.toggleOrderedList()],
+  [<Icon name="bulletList" />, 'Bulleted list', 'bulletList', (c) => c.toggleBulletList()],
+  [<Icon name="orderedList" />, 'Numbered list', 'orderedList', (c) => c.toggleOrderedList()],
 ];
 
 function Toolbar({ editor }) {
@@ -123,8 +125,9 @@ function Toolbar({ editor }) {
           {label}
         </button>
       ))}
-      <button title="Undo" onClick={() => editor.chain().focus().undo().run()}>Undo</button>
-      <button title="Redo" onClick={() => editor.chain().focus().redo().run()}>Redo</button>
+      <span className="divider" />
+      <button title="Undo" aria-label="Undo" onClick={() => editor.chain().focus().undo().run()}><Icon name="undo" /></button>
+      <button title="Redo" aria-label="Redo" onClick={() => editor.chain().focus().redo().run()}><Icon name="redo" /></button>
     </div>
   );
 }

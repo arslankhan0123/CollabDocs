@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { api } from './api.js';
+import { Avatar, Icon, Logo } from './ui.jsx';
 import Dashboard from './Dashboard.jsx';
 import DocumentPage from './DocumentPage.jsx';
 
@@ -51,28 +52,49 @@ export default function App() {
 
   if (!user) {
     return (
-      <main className="login">
-        <h1>CollabDocs</h1>
-        <p>Demo sign-in: pick a seeded user. No password needed.</p>
-        {users.map((u) => (
-          <button key={u.id} onClick={() => signIn(u.id)}>
-            <strong>{u.name}</strong>
-            <span>{u.email}</span>
-          </button>
-        ))}
-        {error && <p className="error" role="alert">{error}</p>}
-      </main>
+      <div className="auth">
+        <aside className="auth-hero">
+          <Logo />
+          <div>
+            <h2>Write together,<br />share with control.</h2>
+            <ul>
+              <li>Rich-text editing with autosave</li>
+              <li>Import .docx, .md and .txt files</li>
+              <li>Share with view or edit access</li>
+            </ul>
+          </div>
+          <small>Demo workspace</small>
+        </aside>
+        <main className="login">
+          <h1>Sign in</h1>
+          <p className="muted">Demo sign-in: pick a seeded user. No password needed.</p>
+          {users.map((u) => (
+            <button key={u.id} className="account" onClick={() => signIn(u.id)}>
+              <Avatar name={u.name} />
+              <span>
+                <strong>{u.name}</strong>
+                <small>{u.email}</small>
+              </span>
+              <span className="chevron" aria-hidden="true">→</span>
+            </button>
+          ))}
+          {error && <p className="error" role="alert">{error}</p>}
+        </main>
+      </div>
     );
   }
 
   return (
     <>
       <header className="topbar">
-        <a href="#/" className="brand">CollabDocs</a>
-        <span>Signed in as <strong>{user.name}</strong></span>
-        <button onClick={signOut}>Switch user</button>
+        <a href="#/" className="brand" aria-label="CollabDocs home"><Logo /></a>
+        <span className="who">
+          <Avatar name={user.name} />
+          <span><strong>{user.name}</strong><small>{user.email}</small></span>
+        </span>
+        <button className="ghost" onClick={signOut}><Icon name="logout" />Switch user</button>
       </header>
-      {docId ? <DocumentPage key={docId} id={docId} users={users} user={user} /> : <Dashboard />}
+      {docId ? <DocumentPage key={docId} id={docId} users={users} user={user} /> : <Dashboard user={user} />}
     </>
   );
 }
