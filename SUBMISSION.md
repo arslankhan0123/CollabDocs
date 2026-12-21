@@ -7,7 +7,7 @@
 | AI workflow note | `AI_WORKFLOW.md` |
 | Screenshots | `docs/screenshots/` |
 | Sample import files | `samples/` |
-| Live URL | _TODO_ |
+| Live URL | https://collab-docs-six-chi.vercel.app |
 | Walkthrough video URL | `VIDEO.txt` |
 
 Test accounts: Alice, Bob, Carol (click to sign in, no password).

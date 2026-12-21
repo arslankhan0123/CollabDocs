@@ -2,7 +2,7 @@
 
 A lightweight collaborative document editor: rich text, file import, sharing with view/edit roles.
 
-**Live URL:** _add after deployment_
+**Live URL:** https://collab-docs-six-chi.vercel.app
 
 ## Run locally
 Requires Node 20+.

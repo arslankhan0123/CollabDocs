@@ -16,4 +16,5 @@ _TODO (yours): what you reviewed, changed, or disagreed with, and why._
 
 ## Verification
 - Done by Claude: 4 API tests; a scripted two-user browser run (formatting survives reload, viewer is read-only, Markdown import, last keystrokes saved on navigation); a production build.
+- Done on the live deployment by Claude: `.docx` import, save and reload, view-only sharing and blocked access for a third user. This found and fixed an ESM loading error and a stale signed-in user across tabs.
 - Done by me: _TODO (yours): manual checks on the live URL._
