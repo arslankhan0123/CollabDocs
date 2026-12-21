@@ -1,0 +1,39 @@
+{
+  "name": "collabdocs",
+  "version": "1.0.0",
+  "description": "Lightweight collaborative document editor",
+  "scripts": {
+    "dev": "node --watch server/index.js & vite",
+    "build": "vite build",
+    "start": "node server/index.js",
+    "test": "vitest run"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@libsql/client": "^0.18.0",
+    "@tiptap/pm": "^3.35.3",
+    "@tiptap/react": "^3.35.3",
+    "@tiptap/starter-kit": "^3.35.3",
+    "cookie-parser": "^1.4.7",
+    "express": "^5.3.0",
+    "mammoth": "^1.13.1",
+    "marked": "^18.4.2",
+    "multer": "^2.5.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sanitize-html": "^2.19.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.1",
+    "supertest": "^7.3.2",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
+  },
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  }
+}
