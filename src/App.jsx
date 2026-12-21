@@ -19,6 +19,19 @@ export default function App() {
     return () => window.removeEventListener('hashchange', onHash);
   }, []);
 
+  // The session cookie is shared by all tabs. If another tab switched user, start over
+  // so this tab never shows one user while acting as another.
+  useEffect(() => {
+    if (!user) return;
+    const restart = () => { window.location.hash = ''; window.location.reload(); };
+    const check = () =>
+      api('/session')
+        .then((current) => { if (current.id !== user.id) restart(); })
+        .catch((e) => { if (e.status === 401) restart(); });
+    window.addEventListener('focus', check);
+    return () => window.removeEventListener('focus', check);
+  }, [user]);
+
   async function signIn(userId) {
     try {
       setUser(await api('/session', { method: 'POST', body: { userId } }));
