@@ -28,11 +28,13 @@ Sign-in is mocked: click a seeded user (Alice, Bob or Carol). No password.
 ## File import
 `.txt`, `.md`, `.docx`, up to 2 MB. Each import creates a new document. Images, tables, links and colours are not kept.
 
-## Deploy (Render + Turso)
+## Deploy (Vercel + Turso)
 1. Create a database at turso.tech; copy its URL and a token.
-2. On Render choose **New > Blueprint**, select this repository, and enter `DATABASE_URL` and `DATABASE_AUTH_TOKEN`.
+2. Import this repository in Vercel and set `DATABASE_URL`, `DATABASE_AUTH_TOKEN` and `SESSION_SECRET` (any long random string).
 
-Without a hosted database, data on Render's free disk is lost on restart. The free service sleeps when idle, so the first request can be slow.
+The frontend is served as static files and the API runs as one serverless function (`api/index.js`). Serverless hosts limit request size; the 2 MB upload limit is within it.
+
+A `package.json` override pins `htmlparser2` to 10.x: the newer ESM-only release fails to load in Vercel functions.
 
 ## Status
 **Working:** create, rename, edit, autosave, reopen, delete (owner); bold, italic, underline, headings, lists, undo/redo; import; share, change role, revoke.

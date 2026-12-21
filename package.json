@@ -35,5 +35,8 @@
   "private": true,
   "engines": {
     "node": ">=20"
+  },
+  "overrides": {
+    "htmlparser2": "10.1.0"
   }
 }

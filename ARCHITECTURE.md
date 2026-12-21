@@ -1,7 +1,7 @@
 # Architecture note
 
 ## Shape
-React + TipTap (ProseMirror) single-page app, Express JSON API, libSQL (SQLite file locally, Turso when hosted). One Node process serves both, so there is one thing to deploy.
+React + TipTap (ProseMirror) single-page app, Express JSON API, libSQL (SQLite file locally, Turso when hosted). Locally one Node process serves both; on Vercel the same app runs as a serverless function next to the static frontend. SESSION_SECRET must be set there so all instances accept the same cookie.
 
 ## What was prioritised
 1. A dependable editing and saving loop.
