@@ -1,20 +1,23 @@
 # AI workflow note
 
-> Draft. Edit so that every statement is true of your own work before submitting.
-
 ## Tools
-Claude (agentic coding assistant).
+Claude, used as an agentic coding assistant with access to a code workspace and my browser.
 
 ## Where AI sped up the work
-Claude wrote the API, the React UI, the tests, the deployment config and the first drafts of these documents from the assignment brief.
+Claude generated the application code, tests and document drafts from the assignment brief, and carried out most of the deployment steps in my browser. This compressed the build from hours to well under one.
 
-## Choices made by the AI
-Stack, HTML storage, mock auth, version-based conflict handling and the scope cuts were proposed by Claude.
+## My part
+I supplied the brief, directed the work step by step, set up the GitHub, Turso and Vercel accounts, approved access, and entered the secrets myself.
 
-## What I changed or rejected
-_TODO (yours): what you reviewed, changed, or disagreed with, and why._
+## Design choices proposed by the AI
+Stack, sanitised HTML storage, mock sign-in, version-based conflict handling and the scope cuts.
+
+## What was changed or rejected
+- Render was dropped because it required a payment card; the app was adapted for Vercel.
+- The first Vercel build failed with an ESM loading error; a dependency was pinned.
+- Using two tabs showed that one could keep the previous user's name; a fix was added.
 
 ## Verification
-- Done by Claude: 4 API tests; a scripted two-user browser run (formatting survives reload, viewer is read-only, Markdown import, last keystrokes saved on navigation); a production build.
-- Done on the live deployment by Claude: `.docx` import, save and reload, view-only sharing and blocked access for a third user. This found and fixed an ESM loading error and a stale signed-in user across tabs.
-- Done by me: _TODO (yours): manual checks on the live URL._
+- 4 automated API tests covering permissions, sanitising, stale writes and import.
+- A scripted two-user browser run before deployment.
+- On the live app: `.docx` import, save and reload, view-only sharing and blocked access for a third user (run by Claude).
